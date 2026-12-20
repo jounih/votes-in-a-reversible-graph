@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The votes in a reversible graph</title>
+<style>
+*{box-sizing:border-box}body{background:#f7f6ef;color:#142f31;font:16px/1.45 system-ui;margin:0}
+main{max-width:1050px;margin:auto;padding:4vw}header{border-top:4px solid #104845;padding-top:16px}
+small,h2{letter-spacing:1.7px;font: bold 12px/1.5 monospace;text-transform:uppercase;color:#26645f}
+h1{font:normal clamp(34px,5.8vw,61px)/1.06 Georgia;margin:17px 0}p{max-width:68ch}section{display:grid;grid-template-columns:1fr 1fr;gap:4vw;margin:26px 0}
+article{border-top:1px solid #99b7ae;padding:12px 0}button{font:600 15px system-ui;background:transparent;border:1px solid #95aaa2;color:inherit;padding:9px 13px;cursor:pointer;border-radius:6px}
+button:hover{border-color:#b04722}#bits button{width:36px;padding:9px 0;font:20px monospace;margin-right:4px}button.on{background:#13544f;color:white}
+#bits{display:flex;flex-wrap:wrap;gap:2px;margin-bottom:12px}svg{display:block;width:100%}output{font:26px Georgia;color:#ae421e}strong{color:#ad401b}
+input{width:100%;accent-color:#b1411c}code{display:block;font:21px/1.5 monospace;letter-spacing:3px;word-break:break-all}footer{border-top:1px solid #a7b9ae;font-size:14px;padding:18px 0}#numbers{font:16px/1.6 monospace;letter-spacing:0}
+@media(max-width:700px){section{grid-template-columns:1fr}main{padding:22px}#bits button{width:30px}}
+</style>
+<main>
+<header><small>Reversible histories &nbsp; / &nbsp; Interactive research note</small>
+<h1>What did the roads remember?</h1>
+<p>Flip a vote, or reverse their order. The final count forgets who came first. A single number sampled over time remembers every vote.</p></header>
+<div id="bits"></div><button id="reverse">Reverse order</button> <button id="more">Add vote</button> <button id="less">Remove vote</button> <button id="reset">Reset</button>
+<section><article><h2>01 &nbsp; A pulse follows the roads</h2>
+<svg id="sheet" viewBox="-1 -1 102 102" aria-label="Grid of crossings with the probe path"></svg>
+<p>Drag through the prefixes. A teal square turns the pulse. A pale square lets it continue.</p>
+<input id="stage" type="range" min="0" max="4" value="2" aria-label="Prefix length"><output id="out"></output>
+<p>East votes one. North votes zero. The initial rectangle breaks ties toward one.</p></article>
+<article><h2>02 &nbsp; The final measurement</h2>
+<output id="score"></output>
+<p id="totals"></p>
+<p>We count the closed walks of length nine in the final graph and divide by 72. Try reversing the order and watch which measurements change.</p>
+<h2>03 &nbsp; Recover the order</h2>
+<svg id="trace" viewBox="0 0 400 131" aria-label="Time series of normalized ninth moments"></svg>
+<p id="which"></p><code id="numbers"></code>
+<p>Multiply these four readings by −1, 3, −3, 1 and add. The result is the change in the zero indicator.</p>
+<output id="delta"></output>
+<p>Accumulating those changes from zero recovers the entire input.</p>
+<code id="recovered"></code>
+</article></section>
+<footer>Exact reduced sheet model. This page computes the moment from the proved switch identity. The accompanying Python tests count walks on the uncoloured 3D graphs directly. The prefix slider tracks the probe's progress. The chart highlights the recording interval for the selected vote, which runs on a different time scale.</footer>
+</main>
+<script>
+const el=id=>document.getElementById(id);
+let bits=[1,1,0,0];
+function render(){
+ const T=bits.length,w=7+4*T,n=2*w+4,k=Math.min(+el('stage').value,T);
+ el('stage').max=T; el('stage').value=k;
+ el('bits').innerHTML=bits.map((b,i)=>'<button aria-label="Flip vote '+(i+1)+'" class="'+(b?'on':'')+'" onclick="bits['+i+']^=1;render()">'+b+'</button>').join('');
+ const rows=Array.from({length:w},(_,i)=>i<6||i>=7&&!!bits[(i-7)>>2]);
+ const cols=Array.from({length:w},(_,i)=>i<4||i>=7&&!bits[(i-7)>>2]);
+ let grid='',hits=Array(n+1).fill(0),s=100/w,e=7+4*k;
+ for(let i=0;i<w;i++)for(let j=0;j<w;j++){
+  let turn=cols[i]&&rows[j]; if(turn)hits[i+j+3]++;
+  grid+='<rect x="'+i*s+'" y="'+(w-1-j)*s+'" width="'+s*.92+'" height="'+s*.92+'" fill="'+(turn?'#5aa89a':'#dde7df')+'" opacity="'+(i<e&&j<e?1:.25)+'"/>';
+ }
+ let x=0,y=0,d=0,path='M-1 '+(100-s/2);
+ while(Math.max(x,y)<e){
+  path+=' L'+(x+.5)*s+' '+(w-y-.5)*s;
+  if(cols[x]&&rows[y])d^=1;
+  x+=1-d;y+=d;
+ }
+ path+=' L'+(d?(x+.5)*s:e*s)+' '+(d?(w-e)*s:(w-y-.5)*s);
+ el('sheet').innerHTML=grid+'<path d="M0 '+(w-e)*s+'h'+e*s+'v'+e*s+'" fill="none" stroke="#14544f" stroke-width=".4"/><path d="'+path+'" stroke="#b13e16" stroke-width=".85" fill="none"/>';
+ el('out').textContent='After '+k+' votes  ·  '+(d?'North':'East');
+ let m=[0];for(let i=1;i<=n;i++)m.push(m[i-1]+n-hits[i]);
+ const total=10+4*T,disc=Math.sqrt(total**2-4*(n*n-m[n])),a=(total+disc)/2;
+ const ones=((a%4===2?a:total-a)-6)/4;
+ el('score').textContent='Final reading  '+m[n];
+ el('totals').textContent='From that reading and size alone we recover '+ones+' ones and '+(T-ones)+' zeros.';
+ let prefix=0,word='',diff,start=13+4*Math.max(0,k-1);
+ for(let i=13;i<=9+4*T;i+=4){
+  const delta=-m[i]+3*m[i+1]-3*m[i+2]+m[i+3];
+  prefix+=delta;word+=String(1-prefix);if(i===start)diff=delta;
+ }
+ el('trace').innerHTML='<rect fill="#f4d8bb" x="'+(start-.5)*398/n+'" y="0" width="'+4*398/n+'" height="127"/><polyline stroke="#14544f" stroke-width="2.4" fill="none" points="'+m.map((v,i)=>[i*398/n,127-120*v/m[n]].join(',')).join(' ')+'"/>';
+ el('which').textContent='Vote '+Math.max(1,k)+'  ·  beats '+start+' to '+(start+3);
+ el('numbers').textContent=m.slice(start,start+4).join('   ');
+ el('delta').textContent='Change  '+(diff>0?'+':'')+diff;
+ el('recovered').textContent=word;
+}
+el('reverse').onclick=()=>{bits.reverse();render()};
+el('more').onclick=()=>{if(bits.length<12)bits.push(1);render()};
+el('less').onclick=()=>{if(bits.length>1)bits.pop();render()};
+el('reset').onclick=()=>{bits=[1,1,0,0];el('stage').value=2;render()};
+el('stage').oninput=render;render();
+</script></html>

@@ -1,0 +1,193 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,newtxtext,newtxmath,microtype,booktabs,graphicx}
+\usepackage[letterpaper,textwidth=6.15in,textheight=8.85in,centering,headheight=14pt]{geometry}
+\usepackage{fancyhdr}
+\definecolor{ink}{HTML}{10535A}
+\definecolor{rust}{HTML}{A54121}
+\usepackage[colorlinks,urlcolor=ink,linkcolor=ink,citecolor=ink]{hyperref}
+\hypersetup{pdftitle={The votes in a reversible graph},pdfauthor={Jouni Helminen}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}The votes in a reversible graph}
+\fancyhead[R]{\small J. Helminen\quad /\quad \thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\SU}{\mathrm{SU}}
+\newcommand{\A}{\mathcal A}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\topic}[1]{\section[#1]{\color{ink}#1}}
+\newcommand{\lev}{\ell}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\ct}{\operatorname{cont}}
+\newcommand{\mt}[4]{\left(\begin{smallmatrix}#1&#2\\#3&#4\end{smallmatrix}\right)}
+\raggedbottom
+\begin{document}
+{\color{ink}\sffamily\bfseries RESEARCH NOTE\quad / \quad 15 DECEMBER 2026}\par
+\bigskip
+{\huge\bfseries The votes in a reversible graph}\par\medskip
+{\Large One spectral moment counts. Its time series remembers.}\par\medskip
+Jouni Helminen
+\bigskip
+
+Imagine receiving an undirected graph at every tick. All edge colours, directions, coordinates and particle states have been removed. The vertex names may change independently in every frame. How much of an earlier conversation survives?
+
+We give a construction in which one integer per frame suffices. Write $A_t$ for the uncoloured adjacency matrix after $t$ beats and put $M_t=\operatorname{tr}(A_t^9)/72$. No diagonalisation is required. The numerator counts closed nine-step walks.
+
+\begin{theorem}[Three readings of the same experiment]
+For any binary word $b_0,\ldots,b_{T-1}$ there is a preparation of the reversible matching rule below on $4n^3$ sites, $n=18+8T$. Every word of a given length uses the same initial roads. Only the placements of fixed pulse blocks vary.
+\begin{enumerate}
+\item A single travelling probe exits successive squares east for a weak majority of ones in the corresponding prefix and north otherwise.
+\item From the final graph alone, its size and $M_n$ recover the two totals. At fixed length this statistic identifies exactly the words with equal totals.
+\item Let $q_i=1-b_i$ and $q_{-1}=0$. For $\nabla f_t=f_t-f_{t-1}$,
+\[
+\boxed{\qquad \nabla^3 M_{16+4i}=q_i-q_{i-1}\qquad(0\le i<T).}
+\]
+Thus the ordered history is recovered by a fixed four-sample filter and an accumulator. Alternatively a single final graph retaining its three matching colours recovers the entire word.
+\end{enumerate}
+\end{theorem}
+
+\paragraph{What is supplied.}
+The alphabet, crystal, colour order, initial writer, header, spacing, start time and readout family are specified. The input is present at preparation. Each sample has its own slot. No tally is used to initialise the block in that slot. There is no reward, runtime choice of rule or sorting by the experimenter. The construction does not establish spontaneous agency, an origin of dimension or a gravitational force.
+\newpage
+\topic{A reversible crossing that restores every letter}
+Use the thirteen states of experiment 1448. Vacancy is the identity. The twelve quaternion letters, in order, have scalar part $\phi/2$, where $\phi=(1+\sqrt5)/2$. Take the three successive left cyclic shifts of
+$(0,u,v(\phi-1))/2$ for each $(u,v)\in\{-1,1\}^2$ in lexicographic order as imaginary parts. Commuting pairs swap. Otherwise use
+\[
+ F(a,b)=([a,b],[a^{-1},b^{-1}]),\qquad [a,b]=aba^{-1}b^{-1}.
+\]
+The active map permutes the 120 ordered noncommuting pairs with fourth power identity. This finite table property can be checked by quaternion multiplication. Our proof needs only the entries used below and the advancing writer.
+
+\paragraph{The roads.}
+In each torus cell $r$ the matching $\alpha$ pairs sites $0,1$ and $2,3$, called $P,Q$. For $U=e_z-e_y$, $V=e_x$, the remaining matchings are given by
+\[
+\begin{array}{c|cc}
+ &0_r&1_r\\ \hline
+ \beta&3_{r-e_y}&2_{r+V}\\
+ \gamma&3_{r-e_z}&2_r .
+\end{array}
+\]
+Initially even sites lead. Sweep $\alpha,\beta,\gamma$ in order. An active pair also exchanges the two endpoints in the next matching, transporting its orientation when the radius-six cycle test permits it. We specify the complete restriction used here. Put letters only on $P$ at beat boundaries. After $\alpha$, the other sweeps transfer everything to $Q$ and back via two single-occupancy swaps. Only $P$ can change roads. Contracting $\alpha$ leaves four offsets $-e_y,V,-e_z,0$. For the two $\beta$ offsets $a,b$ and a third $c$, the hexagon $a,-c,b,-a,c,-b$ supplies the alternate path of length four. Both 1448 cycle tests pass regardless of the endpoint exchanges.
+
+\paragraph{Exact sheet dynamics.}
+At $(i,j)=iU+jV$ let $h$ record whether the $\beta$ partners are exchanged. On inputs $x,y$ at sites $0,1$, flip $h$ exactly on activity. Send entry $h$ of the output pair (zero-based, updated bit) east to port 0 and the other north to port 1. This follows directly from the table of partners. A lone pulse goes straight at one and turns at zero. Rewind by reversing the shifts, undoing the output ordering with the current bit, then inverting the letter gate and undoing the toggle. No history tape is needed.
+
+\paragraph{A transparent tile.}
+On a straight background send letters $(1,10)$ east along consecutive rows and $(2,2,11,11)$ north along consecutive columns. Every crossing fires. After each column, the eastbound pair is respectively
+\[
+ (6,12),\quad(7,4),\quad(3,9),\quad(1,10).
+\]
+Each northbound output also equals its incident letter. All eight road bits have changed.
+\newpage
+\topic{How the graph counts without a tally register}
+Use width $W=7+4T$. Fill $i+j=-1$ with pairs $(1,2)$. They write ones across the initially zero sheet, one diagonal per beat. Indeed the pair advances as $SF$, with $S$ exchange, and $(SF)^2(1,2)=(1,2)$. Put the data one diagonal behind and the single eastbound probe on row zero two behind. Backtrack the desired ports at $i+j=-1$ by one and two empty turns respectively. This gives the initial state without subsequent inputs. All intended data intersections are beyond the starting line.
+
+Occupy rows $0$ through $5$ with three eastbound pairs and columns $0$ through $3$ with one northbound quartet. Slot $i$ starts at $7+4i$. A one occupies four rows with two pairs, a zero four columns with one quartet. By induction over the ordered occupied blocks, every tile encounters the original letters. Blank gaps simply transmit them. The set of cleared switches after the data is exactly the Cartesian product of occupied columns and rows. The transmitted letters still contain a copy of the input.
+
+\begin{center}
+\includegraphics[width=.91\linewidth]{paths.pdf}\\
+\small Teal cells turn the red probe. Each outlined square adds one sample after the header. The two histories end with identical totals, yet the probe takes different routes.
+\end{center}
+
+In a prefix with $p$ ones and $q$ zeros there are $K=6+4p$ occupied rows and $L=4+4q$ occupied columns. The probe alternates north and east on the occupied subgrid, skipping gaps in its current direction. It exits east if $K>L$ and north otherwise. This is exactly $p\ge q$ with a tie in favour of one. Later slots cannot change a previous exit. The probe is always one beat behind the data and writes nothing. Each coordinate sum increases by one per beat, so the distinct diagonals do not overtake each other. Since $n=2W+4$, all intended crossings and exits finish before a second meeting around the torus.
+\newpage
+\topic{Why nine steps see the switches}
+\begin{lemma}
+For $n\ge 7$ and an arbitrary set of exchanged $P$ switches on a single sheet $y+z=0$, the uncoloured graph has no cycles shorter than nine and exactly four nine-cycles per exchanged switch. Hence $M=\sum h$.
+\end{lemma}
+\begin{proof}
+Contract the $\alpha$ matching. A projected cycle alternates between $P$ and $Q$ along offsets
+\[
+ d_0=-e_y,\quad d_1=V,\quad d_2=-e_z,\quad d_3=0
+\]
+and their negatives. Its successive offset indices differ, even across the closing step. For length at most nine there is no wrap. Affine independence implies identical multisets of positive and negative indices. Consequently the projected girth is at least six. A projected closed walk of length six or eight is simple, since a repeated vertex would require two cycles or an immediate reversal.
+
+To lift a projected polygon, insert an $\alpha$ edge exactly when consecutive external edges meet different ports. At $Q$ this costs one for a change of index parity. At $P$ the port is the parity of the index, toggled for indices $0,1$ if the switch is exchanged. Call these two indices $\beta$ and the others $\gamma$.
+
+\paragraph{Six steps.}
+Balance and non-reversal force the word $abcabc$ on three distinct indices. Indeed a repeated positive index would leave no admissible position for its two negative copies. Every negative index must be the third of the three. Each pair of indices occurs once at each type of vertex. Initially there are two parity changes on each side, giving length ten. Only the two mixed $\beta,\gamma$ pairs at $P$ can change cost. One can save one edge, the other can add one. Their cells differ by the difference of the two same-colour offsets, which have different $y+z$. Thus at most one is switched. A saving at a specified cell uses the unordered pair $\{0,3\}$ or $\{1,2\}$. Each admits either remaining index as third, giving four distinct hexagons through that cell. Each shortened polygon has a unique saving cell.
+
+\paragraph{Eight steps.}
+The cost at $Q$ is even by balance. For a lift of length at most nine it must be zero. Each two-step segment then translates by $\pm U$ or $\pm V$. Simplicity forces a unit square. At the southwest and northeast corners the two incident indices have the same colour and opposite parity. Neither cost can be removed. The lift costs at least ten.
+
+Finally every closed walk of length nine is a nine-cycle, as a shorter odd cycle would otherwise occur. Each contributes eighteen rooted, directed walks. Multiplying by four gives the factor 72.
+\end{proof}
+\noindent This is an identity for dense interacting switch patterns on one sheet. The isolated energy test of experiment 1449 alone would not justify adding their contributions.
+\newpage
+\topic{The static statistic and the history filter}
+At beat $n$ the writer has covered the entire sheet. The other two bands have finished their crossings. Consequently
+\[
+ n^2-M_n=KL,\qquad K+L=10+4T .
+\]
+Take the roots of the corresponding monic quadratic. The root congruent to two modulo four is $K$, the other is $L$. This proves the static assertion without any edge colouring. The vertex count fixes $n$ and hence $T$ for the stated preparation.
+
+\paragraph{Time resolves the lost order.}
+Let $P=\sum b_i z^{4i}$ and $Q=\sum q_i z^{4i}$, reusing the cell names only in this calculation. The generating polynomials of occupied row and column indices are
+\[
+ R=\frac{1-z^6+z^7(1-z^4)P}{1-z},\qquad
+ C=\frac{1-z^4+z^7(1-z^4)Q}{1-z}.
+\]
+The data clear exactly $[z^d]RC$ switches at beat $d+3$. Through beat $n$, with $M_0=0$,
+\[
+ \nabla M_t=n-[z^{t-3}]RC .
+\]
+Multiplying out gives
+\begin{align*}
+ (1-z)^2 RC
+ &=(1-z^6)(1-z^4)+z^7(1-z^4)^2(P+Q)\\
+ &\quad+z^{11}(1-z^2)(1-z^4)Q
+       +z^{14}(1-z^4)^2 PQ .
+\end{align*}
+At degree $13+4i$ only the negative part of the third term survives. Its coefficient is $-q_i+q_{i-1}$. The mixed history term misses this residue class identically. Substitution gives the boxed identity on page one. Even if each frame is independently permuted, the filter needs just the four scalar samples at beats $13+4i$ through $16+4i$. It assumes the phase of the initial preparation.
+
+\paragraph{How much information disappears?}
+For independent fair bits, conditional on a final count $p$ there are exactly $\binom{T}{p}$ equally likely histories. The missing information in that reading is $\log_2\binom{T}{p}$ bits. The ordered record restores all of it. This is conditional entropy under an ensemble, with no inference of heat production.
+
+For independent Bernoulli samples of unknown parameter $\theta$, the likelihood $\theta^p(1-\theta)^q$ makes the count sufficient. Two words have parameter-independent likelihood ratio exactly when their counts agree, giving minimal sufficiency on $0<\theta<1$. A symmetric beta prior with parameter $a>0$ gives next-one probability $(p+a)/(T+2a)$. Equal-error prediction is precisely the observed majority decision. The physical rule uses no probability calculus. For a source that copies its last bit, the two words in the figure demand opposite predictions and the count fails.
+\newpage
+\topic{One snapshot with the matching colours retained}
+Here is a second inverse requiring no time series. Keep the three matching colours but remove all orientations and names. Write $W=\gamma\beta$ for the successor acting on ports of contracted $\alpha$ cells. In each weak component of the successor graph require the two successors of every cell to have a unique common next cell, with a unique continuation from each. Mark the arrival port when continuing from that port reaches the common cell. Require agreement of the two marks on each cell.
+
+On $P$, the two successors are $r+U,r+V$, the common cell is $r+U+V$ and both marks equal $h$. Untouched $Q$ components have no marks. To see why a modified $Q$ component fails, take a $Q$ cell at $r$ affected by a switch at $r-V$ or $r+e_y$. Only one can be set. Write $\delta=1$ for the former, zero for the latter. Its successors are
+\[
+ A=r-V-\delta e_z,\qquad B=r-U+(1-\delta)e_z.
+\]
+The fixed successors $A-V$ and $B-U$ lie on different sheets. The remaining choices depend on the common switch at $A+e_y=B-V$. They are $A-U,B-V$ when clear and $A-U+e_z,B-V-e_z$ when set. Neither case gives a common successor. This leaves a unique marked valid sheet.
+
+Start at either port of any unmarked cell on it. Follow $W$ on unmarked cells and $W\alpha$ on marked ones to continue straight. The two starting ports give the two support words independently around the torus, since every unmarked cell is a row-column intersection. The unique blank arc longer than half the circuit fixes each start. The initial runs of six and four distinguish the axes. Reading successive blocks of four after the header reconstructs the word. This extends the rectangle reader in \emph{When clocks write the roads}.
+
+\topic{Costs and limits}
+The initial network contains $\Theta(T^3)$ sites and a fresh working sheet of area $\Theta(T^2)$. The clock bands are supplied. A sample enters the working quadrant at a fixed spatial slot. The probe reads expanding prefixes, not a bounded recurrent register. Thus the result respects the power-of-two recurrence theorem for fixed directed patches in \emph{The rhythm a reversible road can learn}. For an infinite independent stream with bias different from one half, the strong law implies eventual agreement with its more likely symbol in the growing-prefix construction. There is no permanent settling theorem for a finite torus.
+
+The nine-cycle cost in experiment 1449 equals $4M$ here. Its isolation filter rejects adjacent writer candidates even with abundant energy. Consecutive writer cells differ by $V-U$, a path of length four in the contracted graph. Thus 1449 cannot be substituted unchanged for 1448. The invariant sheets still obstruct universal attraction. No claim about propagating gravity follows.
+\newpage
+\topic{Reproducibility and checks}
+This note proves identities for a specified family of preparations. The following experiments test the implementations and the correspondence to the original network. They do not replace the proofs.
+
+\paragraph{Exact finite algebra.}
+The tuple representation uses $(a+b\phi)/2$ per quaternion coordinate and $\phi^2=\phi+1$. For each active pair $x,y$, the code tests the tile with east letters $x,x^{-1}$ and north letters $y,y,y^{-1},y^{-1}$. Exactly 60 of 120 restore every letter with all crossings active. In this enumeration they are exactly the pairs with $\operatorname{Re}(xy)=1/2$. The opposite choice is a useful control against treating closure alone as sufficient.
+
+\paragraph{Independent cycle audit.}
+The enumerator lists all balanced cyclically non-reversing words of lengths six and eight on the four offsets. For each possible sheet through a visited $P$ cell, it enumerates its local bit assignments. It expands each indicator into a multilinear polynomial, groups monomials by translation and divides by the number of rooted oriented descriptions. The only surviving short-cycle term is four times the singleton at length nine. Direct walk counts also check empty, dense and intermediate sheets.
+
+\paragraph{Sheet versus full network.}
+The sheet sweep applies the collision table to every word of length sixteen. It checks the outgoing letters, activity at crossings and all seventeen prefix exits for each word. The full network test instead calls the original three-colour evolution, restores its entire initial state by inverse steps, and performs two separate anonymous graph measurements. The uncoloured measurement renames every vertex afresh at each sampled beat. To count nine-step walks it joins unrestricted four-step and five-step paths at their common endpoint. The coloured inverse receives only the three undirected involutions at the end.
+\[
+\begin{array}{c|c|c|c}
+\text{word}&\text{prefix exits including header}& M_n &\text{time inverse}\\\hline
+1100 & E,E,E,E,E & 2332 &1100\\
+0011 & E,N,N,N,E & 2332 &0011
+\end{array}
+\]
+For both examples $n=50$, $K=14$, $L=12$. The run uses half a million sites. Equal values of this one moment say nothing about equality of the full spectra.
+
+\paragraph{Sources in the accompanying repository.}
+The model comes from experiments 1447 and 1448. Experiment 1449 supplies the alternative cycle cost and isolation control. The companion directories \texttt{closed\_comparisons}, \texttt{echo\_collision}, \texttt{clock\_wake}, \texttt{road\_logic} and \texttt{road\_rhythm} document the alphabet, sector and earlier constructions. The new scripts are under \texttt{papers/road\_vote}. The test driver is \texttt{tests/test\_road\_vote.py}. These results have Python checks and written proofs. They have not been formally verified in Lean.
+\end{document}
